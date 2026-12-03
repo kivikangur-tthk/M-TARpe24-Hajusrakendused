@@ -36,12 +36,12 @@ watch( () => props.gameId, loadGame, {immediate: true})
         <p v-if="loading">Loading game info...</p>
         <p v-else-if="error">{{error}}</p>
         <div v-else-if="game">
-            <h3>{{ game.GameName }}</h3>
-            <p>{{ game.GameDescription }}</p>
-            <p>{{ game.ReleaseDate }}</p>
+            <h3 id="gameNameDetail">{{ game.GameName }}</h3>
+            <p id="gameDescriptionDetail">{{ game.GameDescription }}</p>
+            <p id="gameReleaseDateDetail">{{ game.ReleaseDate }}</p>
             <!-- <p><img src="{{ game.ImageURL }}"></p> -->
-            <p>{{ game.CategoryID }}</p>
-            <p>{{ game.IsOwnedBy }}</p>
+            <p id="gameCategoryDetail">{{ game.CategoryID }}</p>
+            <p id="gameOwnershipDetail">{{ game.IsOwnedBy }}</p>
             <!-- <p>{{ game.Review }}</p>
             <p>{{ game.Comments }}</p> -->
         </div>

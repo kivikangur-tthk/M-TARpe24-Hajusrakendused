@@ -50,7 +50,7 @@ async function deleteGame() {
 <template>
   <main>
     <h1>Videogames!</h1>
-    <button @click="createGame">Add game</button>
+    <button id="CreateGame" @click="createGame">Add game</button>
     <p v-if="error">{{ error }}</p>
     <p>
       <GamesList 

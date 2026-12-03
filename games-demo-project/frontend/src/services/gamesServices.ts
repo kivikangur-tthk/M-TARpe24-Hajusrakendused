@@ -1,5 +1,5 @@
 import type { Game, GameSummary, GameInput, Category } from "../types/Game"
-const API_URL = import.meta.env.VITE_BACKEND_URL
+const API_URL = "http://localhost:8080"
 /**/
 async function request<T>(endpoint: string, options?: RequestInit): Promise<T> {
     const response = await fetch(API_URL + endpoint, options)

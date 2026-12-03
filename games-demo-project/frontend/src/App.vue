@@ -14,19 +14,18 @@ const { user, logout } = useAuth()
 
         <!-- validate that user is logged in here, block off any routerlinks that unlogged in user shouldnt have access to -->
         <div class="navbar-nav">
-          <RouterLink class="nav-link" to="/games">Games</RouterLink><!--  admin access only -->
+          <RouterLink id="RL_Games" class="nav-link" to="/games">Games</RouterLink><!--  admin access only -->
           <RouterLink class="nav-link" to="/users">Users</RouterLink><!-- admin has access to /users routerlink -->
           <!-- user has access to /catalog routerlink which is /games without edit, delete or create -->
         </div>
 
+        <RouterLink id="RL_Games" class="nav-link" to="/games">Games</RouterLink><!--  admin access only -->
 
-        <div class="ml-auto d-flex align-items-center" v-if="user">
-          <span class="navbar-text text-light mr-3">Hello, {{ user.UserName }} </span>
-          <button class="btn btn-primary" type="button" @click="logout">Log out</button>
-        </div>
-        <div class="navbar-nav ml-auto" v-else>
-          <RouterLink class="nav-link" to="/register">Sign up</RouterLink><!-- guest only -->        
-        </div>
+        <!-- user has access to /catalog routerlink which is /games without edit, delete or create -->
+
+        <RouterLink id="RL_Users" class="nav-link" to="/users">Users</RouterLink><!-- admin has access to /users routerlink -->
+        
+        <RouterLink id="RL_SignUp" class="nav-link" to="/register">Sign up</RouterLink><!-- guest only -->        
       </nav>
     </header>
 

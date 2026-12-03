@@ -110,7 +110,8 @@ watch( () => props.gameId, loadGame, {immediate: true})
             <input id="gameDescription" v-model="form.GameDescription" required/><br/><br/>
             
             <label for="releaseDate">ReleaseDate</label><br/>
-            <input id="releaseDate" type="date" v-model="form.ReleaseDate" required/><br/><br/>
+            <input id="releaseDate"  v-model="form.ReleaseDate" required/><br/><br/> 
+            <!-- i took away the type="date" -->
 <!--             proper implementation of category needed
             <label for="gameName">Game Name</label>
             <input id="gameName" v-model="form.GameName" required/> -->
@@ -123,7 +124,7 @@ watch( () => props.gameId, loadGame, {immediate: true})
 
             <p v-if="error">{{ error }}</p><br/><br/>
 
-            <button type="submit" :diabled="saving">
+            <button id="saveGame" type="submit" :diabled="saving">
                 {{ saving ? "Saving game..." : "Save Game" }}
             </button><br/><br/>
             

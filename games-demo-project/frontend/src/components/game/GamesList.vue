@@ -36,7 +36,7 @@ onMounted(loadGames)
         <p v-else-if="games.length === 0">No games have been found</p>
         <ul v-else>
             <li v-for="game in games":key="game.id">
-                <button @click="emit('select', game.id) "class="btn btn-info">{{ game.GameName }}</button> ( {{ game.id }} )
+                <button :id="game.id" @click="emit('select', game.id) "class="btn btn-info">{{ game.GameName }}</button> ( {{ game.id }} )
             </li>
         </ul>
     </section>
