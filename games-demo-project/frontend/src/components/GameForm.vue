@@ -81,7 +81,10 @@ async function saveGame() {
     } catch (err) {
         console.log("catch")
         error.value = "Saving failed"
-        console.error(err.message)
+        if( err instanceof Error)
+        {
+            console.error(err.message)
+        }
     } finally {
         saving.value = false
         console.log("finally")

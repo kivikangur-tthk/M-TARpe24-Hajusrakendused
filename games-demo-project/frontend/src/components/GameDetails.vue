@@ -41,9 +41,7 @@ watch( () => props.gameId, loadGame, {immediate: true})
             <p>{{ game.ReleaseDate }}</p>
             <!-- <p><img src="{{ game.ImageURL }}"></p> -->
             <p>{{ game.CategoryID }}</p>
-            <p>{{ game.IsOwnedBy }}</p>
-            <p>{{ game.Review }}</p>
-            <p>{{ game.Comments }}</p>
+            <p>{{ game.IsOwnedBy }}</p>  
         </div>
     </section>
 </template>
