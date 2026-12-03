@@ -18,6 +18,7 @@ app.use(express.json())
 app.use("/docs", swaggerUI.serve, swaggerUI.setup(swaggerDoc))
 appRoutes(app);
 
+
 app.listen(port, async () => {
     if (process.env.SYNC === "true") {
         await sync();
