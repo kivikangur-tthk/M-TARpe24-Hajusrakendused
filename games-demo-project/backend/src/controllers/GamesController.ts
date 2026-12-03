@@ -24,11 +24,10 @@ const GamesController = {
             ImageURL: req.body.ImageURL,
             IsOwnedBy: 0,
         }
-        const createdGame = await db.games.create(newGame);
+        const createdGame = await db.games.create(newGame)
 
-        return res
-        .location(`${Utilities.getBaseURL(req)}/games/${createdGame.id}`)
-        .send({"OK":"OK"})
+        res.location(`${Utilities.getBaseURL(req)}/games/${createdGame.id}`)
+        res.send({"OK":"OK"})
         .status(201);
     },
 
