@@ -28,14 +28,14 @@ jobs:
       - name: npm install backend
         working-directory: games-demo-project/backend
         run: npm ci
-
-      - name: Build backend
-        working-directory: games-demo-project/backend
-        run: npm run build
-
+        
       - name: Run backend tests
         working-directory: games-demo-project/backend
         run: npm test
+        
+      - name: Build backend
+        working-directory: games-demo-project/backend
+        run: npm run build
 
       - name: Package backend
         working-directory: games-demo-project/backend
