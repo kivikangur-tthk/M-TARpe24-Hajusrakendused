@@ -32,6 +32,7 @@ const GamesController = {
     },
 
     async getAll(req: express.Request, res: express.Response) {
+        try {
         const games = await db.games.findAll();
         console.log("getAll: "+games)
         return res
@@ -42,6 +43,10 @@ const GamesController = {
                 ({id, GameName}) => {return {id, GameName}}
             )
         )
+        }
+        catch (err) {
+            console.error('GamesController.getAll failed:', JSON.stringify(err));
+        }
     },
 
     async getByID(req: express.Request, res: express.Response) {
