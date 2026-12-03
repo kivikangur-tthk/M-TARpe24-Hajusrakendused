@@ -15,6 +15,12 @@ const sequelize = new Sequelize(
         host: process.env.DB_HOSTNAME!,
         port: Number(process.env.DB_PORT || 3306),
         dialect: "mysql",
+        dialectOptions: {
+            ssl: {
+            minVersion: 'TLSv1.2',
+            rejectUnauthorized: true,
+            },
+        },
         logging: false,
     }
 );
