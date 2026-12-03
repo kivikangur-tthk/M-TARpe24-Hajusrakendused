@@ -11,7 +11,7 @@ const UsersController = {
 
         const requiredFields = ['UserName', 'EmailAddress', 'Password', 'PasswordConfirmation'];
         const missingFields = requiredFields.filter(field => !req.body[field]);
-
+        console.log(req.body)
         if (missingFields.length > 0) {
             return res.status(400).send({
                 error: "Missing parameters, please review data",
@@ -34,17 +34,38 @@ const UsersController = {
             PasswordHash: passwordHash
         });
 
-        return res.location(`${Utilities.getBaseURL(req)}/users/${result.id}`).sendStatus(201);
+        return res.location(`${Utilities.getBaseURL(req)}/users/${result.id}`)
+        .send({"OK":"OK"}).status(201);
 
     },
     async getAll(req: express.Request, res: express.Response) {
-        const users = await db.users.findAll();
-        console.log("getAll"+users)
+        if (!res.locals.userId) {
+            return res.status(403).send({error:"Access denied"})
+        }
+        const handler = await db.users.findByPk(res.locals.userId)
+        if (!handler) {
+            return res.status(403).send({error:"Access denied"})
+        } 
+        let users;
+        if(handler?.UserStatus === "admin") {
+            users = await db.users.findAll();
+        } else {
+            users = [handler]
+        }
         return res.status(200).send(users.map(
             ({id, UserName, UserStatus, EmailAddress }) => {return {id, UserName, UserStatus, EmailAddress}}
         ))
     },
     async getById(req: express.Request, res: express.Response) {
+        //kas küpsis olemas
+        if (!res.locals.userId) {
+            return res.status(403).send({error:"Access denied"})
+        }
+        const handler = await db.users.findByPk(res.locals.userId) //küpsise kasutaja
+        //kas küpsise kasutaja on admin
+        if (handler?.UserStatus !== "admin" || !handler) {
+            return res.status(403).send({error:"Access denied"})
+        } 
         const user = await UsersController.getUser(req, res)
         if (!user) {
             return
@@ -54,7 +75,10 @@ const UsersController = {
 
     //update for standards
     async modifyById(req: express.Request, res: express.Response) {
-        // #swagger.tags = ['Users']
+        if (req.params.id !== res.locals.userId) {
+            return res.status(403).send({error:"Access denied"})
+        }
+
         const requiredFields = ['UserName', 'EmailAddress', 'Password', 'PasswordConfirmation'];
         const missingFields = requiredFields.filter(field => !req.body[field]);
         if (missingFields.length > 0) {
@@ -67,14 +91,14 @@ const UsersController = {
         if (!req.params.id) {
             return res.status(400).send({"error":"No id supplied"})
         }
-        console.log("++++++ id is"+req.params.id)
+        //console.log("++++++ id is"+req.params.id)
         const userToBeModified = await UsersController.getUser(req, res) as User
-        console.log("++++++ user is"+userToBeModified)
+        //console.log("++++++ user is"+userToBeModified)
         if (!req.body) {
             return res.status(400).send({"error":"No body was supplied, nothing was changed"})
         }
 
-        console.log("++++++ body: "+req.body)
+        //console.log("++++++ body: "+req.body)
         
         const modifiedUser = {
             UserName: req.body.UserName,
@@ -107,7 +131,7 @@ const UsersController = {
         }        
         userToBeModified.updatedAt = new Date()
 
-        console.log("++++++ modifieduser is: "+userToBeModified)
+        //console.log("++++++ modifieduser is: "+userToBeModified)
         await db.users.update(modifiedUser, {
             where: {
                 id: req.params.id
@@ -116,6 +140,15 @@ const UsersController = {
         return res.location(`${Utilities.getBaseURL(req)}/users/${userToBeModified}`).status(201).send(modifiedUser)
     },
     async deleteById(req: express.Request, res: express.Response) {
+        //kas küpsis olemas
+        if (!res.locals.userId) {
+            return res.status(403).send({error:"Access denied"})
+        }
+        const handler = await db.users.findByPk(res.locals.userId) //küpsise kasutaja
+        //kas küpsise kasutaja on admin või kasutaja ise
+        if (handler?.UserStatus !== "admin") {
+            return res.status(403).send({error:"Access denied"})
+        } 
         const userToBeDeleted = await UsersController.getUser(req, res)
         if (!userToBeDeleted) {
             return            

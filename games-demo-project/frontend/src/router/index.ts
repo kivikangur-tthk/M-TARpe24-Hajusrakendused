@@ -3,6 +3,9 @@
 import {createRouter, createWebHistory} from "vue-router"
 
 import GamesView from "../views/GamesView.vue"
+import RegisterView from "../views/RegisterView.vue"
+import UsersView from "../views/UsersView.vue"
+import LoginView from "../views/LoginView.vue"
 /*teiste vaadete impordid käivad siia ka*/
 const router = createRouter({
   history: createWebHistory(),
@@ -16,8 +19,23 @@ const router = createRouter({
       path: "/games",
       name: "games",
       component: GamesView
+    },
+    {
+      path: "/users",
+      name: "users",
+      component: UsersView
+    },
+    {
+      path: "/register",
+      name: "register",
+      component: RegisterView
+    },
+    {
+      path: "/login",
+      name: "login",
+      component: LoginView
     }
-  ]
+    ]
 })
 
 export default router

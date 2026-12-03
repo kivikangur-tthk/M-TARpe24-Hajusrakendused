@@ -21,7 +21,7 @@ const sequelize = new Sequelize(
             rejectUnauthorized: true,
             },
         },
-        logging: console.log,
+        logging: process.env.DB_LOGGING === "false" ? false : console.log,
     }
 );
 

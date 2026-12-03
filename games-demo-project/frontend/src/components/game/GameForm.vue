@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, watch } from "vue"
-import { gamesServices } from "../services/gamesServices";
-import { type GameInput, type Category } from "../types/Game";
+import { gamesServices } from "../../services/gamesServices";
+import { type GameInput, type Category } from "../../types/Game";
 
 const props = defineProps<{
     gameId?: string | null
@@ -45,8 +45,8 @@ async function loadGame() {
         form.value= {
             GameName: game.GameName,
             GameDescription: game.GameDescription,
-            ReleaseDate: game.ReleaseDate,
-            CategoryID: "01a1d086-eb63-703f-a886-f10f75a50f34",
+            ReleaseDate: game.ReleaseDate ? String(game.ReleaseDate).slice(0, 10) : "",
+            CategoryID: game.CategoryID,
             ImageURL: game.ImageURL
         }
     } catch (err) {
@@ -81,9 +81,10 @@ async function saveGame() {
     } catch (err) {
         console.log("catch")
         error.value = "Saving failed"
-        if( err instanceof Error)
-        {
-            console.error(err.message)
+        if (err instanceof Error) {
+        console.error(err.message);
+        } else {
+        console.error('An unknown error occurred:', err);
         }
     } finally {
         saving.value = false
@@ -109,7 +110,8 @@ watch( () => props.gameId, loadGame, {immediate: true})
             <input id="gameDescription" v-model="form.GameDescription" required/><br/><br/>
             
             <label for="releaseDate">ReleaseDate</label><br/>
-            <input id="releaseDate" type="date" v-model="form.ReleaseDate" required/><br/><br/>
+            <input id="releaseDate"  v-model="form.ReleaseDate" required/><br/><br/> 
+            <!-- i took away the type="date" -->
 <!--             proper implementation of category needed
             <label for="gameName">Game Name</label>
             <input id="gameName" v-model="form.GameName" required/> -->
@@ -122,7 +124,7 @@ watch( () => props.gameId, loadGame, {immediate: true})
 
             <p v-if="error">{{ error }}</p><br/><br/>
 
-            <button type="submit" :diabled="saving">
+            <button id="saveGame" type="submit" :diabled="saving">
                 {{ saving ? "Saving game..." : "Save Game" }}
             </button><br/><br/>
             

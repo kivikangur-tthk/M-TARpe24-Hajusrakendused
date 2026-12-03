@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
-import { gamesServices } from '../services/gamesServices';
-import type { GameSummary } from '../types/Game'
+import { gamesServices } from '../../services/gamesServices';
+import type { GameSummary } from '../../types/Game'
 
 const games = ref<GameSummary[]>([])
 const loading = ref(false)
@@ -30,13 +30,13 @@ onMounted(loadGames)
 <template>
     <section>
         <h2>Games</h2>
-        <button @click="loadGames">Refresh</button>
+        <button @click="loadGames" class="btn btn-info">Refresh</button>
         <p v-if="loading">Loading games...</p>
         <p v-else-if="error">{{ error }}</p>
         <p v-else-if="games.length === 0">No games have been found</p>
         <ul v-else>
             <li v-for="game in games":key="game.id">
-                <button @click="emit('select', game.id) ">{{ game.GameName }}</button> ( {{ game.id }} )
+                <button :id="game.id" @click="emit('select', game.id) "class="btn btn-info">{{ game.GameName }}</button> ( {{ game.id }} )
             </li>
         </ul>
     </section>
