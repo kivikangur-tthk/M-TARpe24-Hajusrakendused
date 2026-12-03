@@ -21,7 +21,7 @@ const sequelize = new Sequelize(
             rejectUnauthorized: true,
             },
         },
-        logging: false,
+        logging: console.log,
     }
 );
 
