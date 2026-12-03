@@ -124,7 +124,8 @@ describe("GamesController", () => {
         } as unknown as Request
         const res = {
             location: vi.fn().mockReturnThis(),
-            sendStatus: vi.fn().mockReturnThis()
+            send: vi.fn().mockReturnThis(),
+            status: vi.fn().mockReturnThis()
         } as unknown as Response
 
 
@@ -134,7 +135,7 @@ describe("GamesController", () => {
         //CHECKITY CHECK DIS SHIZ
         expect(mocks.create).toHaveBeenCalledOnce()
         expect(res.location).toHaveBeenCalledWith(`http://localhost:8080/games/${id}`)
-        expect(res.sendStatus).toHaveBeenCalledWith(201)
+        expect(res.status).toHaveBeenCalledWith(201)
     })
 
     test("Return_ModifiedGameById_With201Status", async() => {

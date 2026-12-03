@@ -27,8 +27,8 @@ const GamesController = {
         const createdGame = await db.games.create(newGame)
 
         res.location(`${Utilities.getBaseURL(req)}/games/${createdGame.id}`)
-        res.send({"OK":"OK"})
-        .status(201);
+            .status(201)
+            .send({"OK":"OK"})
     },
 
     async getAll(req: express.Request, res: express.Response) {
