@@ -61,8 +61,8 @@ async function deleteGame() {
         <GameDetails 
         :key="`${selectedGameId}-${detailsVersion}`"
         :game-id="selectedGameId"/>
-        <button @click="editing = true">Edit</button>
-        <button @click="deleteGame">Delete</button>
+        <button id="EditGame" @click="editing = true">Edit</button>
+        <button id="DeleteGame"@click="deleteGame">Delete</button>
       </section>
       
       <section v-if="editing">
